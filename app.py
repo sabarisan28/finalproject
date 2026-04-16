@@ -232,27 +232,38 @@ def student_profile():
 # Placeholder routes using the utility function and passing the page title
 @app.route('/subject-analysis')
 def subject_analysis(): 
+    if not session.get('logged_in'):
+        return redirect(url_for('login'))
     return render_template("subject-analysis.html")
-    # return placeholder_page("Subject Analysis")
 
 @app.route('/comparison')
 def comparison(): 
+    if not session.get('logged_in'):
+        return redirect(url_for('login'))
     return render_template("comparison.html")
 
 @app.route('/prediction')
 def prediction():
+    if not session.get('logged_in'):
+        return redirect(url_for('login'))
     return render_template("prediction.html")
 
 @app.route('/reports')
 def reports(): 
+    if not session.get('logged_in'):
+        return redirect(url_for('login'))
     return render_template("reports.html")
 
 @app.route('/teacher-insights')
 def teacher_insights(): 
+    if not session.get('logged_in'):
+        return redirect(url_for('login'))
     return render_template("teacher-insights.html")
 
 @app.route('/trends')
 def trends(): 
+    if not session.get('logged_in'):
+        return redirect(url_for('login'))
     return render_template("trends.html")
 
 # --- Application Entry Point ---
